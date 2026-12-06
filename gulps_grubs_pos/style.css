@@ -1,7 +1,5 @@
-/* Gulps & Grubs POS stylesheet. Edit this file to customize the visual theme. */
+/* Gulps & Grubs POS stylesheet. */
 
-
-/* ===== Original theme section 1 ===== */
 :root{
   --cream:#fff4d8; --paper:#fffaf0; --orange:#f47b20; --orange-deep:#df5e12;
   --burgundy:#4b1117; --burgundy-soft:#682027; --gold:#ffc928; --gold-light:#ffe27a;
@@ -71,8 +69,6 @@ hr{border-color:var(--line)!important} footer{visibility:hidden}
 [data-testid="stAlert"]{border-radius:12px}
 @media (max-width: 768px){.brand-banner{padding:16px}.brand-title{font-size:1.8rem}[data-testid="stMetric"]{padding:10px}}
 
-/* ===== Original theme section 2 ===== */
-/* Keep the retro palette, but improve contrast and reduce visual noise. */
 .block-container{padding-top:1.5rem;padding-bottom:2rem;max-width:1500px}
 .brand-banner{padding:clamp(18px,2.5vw,30px);border-radius:18px;margin-bottom:1.5rem}
 .brand-title{
@@ -103,7 +99,6 @@ h2{margin-top:.4rem}
 .stButton>button:focus-visible,.stDownloadButton>button:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
 [data-testid="stDataFrame"]{background:#fffdf7}
 [data-testid="stAlert"]{border:1px solid rgba(75,17,23,.08);box-shadow:0 2px 8px rgba(75,17,23,.025)}
-/* Make tables and metrics fit tablets without adding excessive decoration. */
 @media (max-width:900px){
   .block-container{padding-left:1rem;padding-right:1rem}
   [data-testid="stMetric"]{min-height:100px;padding:10px}
@@ -114,7 +109,6 @@ h2{margin-top:.4rem}
   .brand-banner{border-width:3px;padding:15px}
   h2{font-size:1.35rem}
 }
-/* Top navigation replaces the left sidebar for a wider checkout workspace. */
 [data-testid="stSidebar"]{display:none!important}
 [data-testid="stSidebarCollapsedControl"]{display:none!important}
 .st-key-top_navigation{
@@ -135,7 +129,6 @@ h2{margin-top:.4rem}
 .nav-eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:900;color:#815a4a;margin:0 0 5px 2px}
 @media (max-width:900px){.st-key-top_navigation{padding:10px}.st-key-top_navigation [data-testid="stRadio"] [role="radio"]{padding:6px 10px}}
 
-/* ===== Original theme section 3 ===== */
 [data-testid="stHeader"]{background:rgba(255,244,216,.95)!important}
 .st-key-site_header{
   background:linear-gradient(105deg,#ef7420 0%,#ff982b 48%,#ed6d19 100%);
@@ -166,7 +159,6 @@ h2{margin-top:.4rem}
 }
 .st-key-site_header [data-testid="stRadio"] [role="radio"] div,
 .st-key-site_header [data-testid="stRadio"] [role="radio"] p{color:inherit!important}
-/* The header is the navigation surface, so the old hero banner is no longer needed. */
 .brand-banner{display:none}
 @media (max-width:1100px){
   .st-key-site_header{padding:10px}
@@ -179,32 +171,23 @@ h2{margin-top:.4rem}
   .site-brand-name{font-size:1.2rem}
   .st-key-site_header [data-testid="stImage"] img{max-width:90px}
 }
-/* Target checkboxes inside a container with key="danger_zone_box" */
 .st-key-danger_zone_box div[data-testid="stCheckbox"] label p {
     font-size: 18px !important;
     font-weight: 600 !important;
     color: #c92a2a !important;
 }
 
-/* Also adjust the descriptive text span text sizes inside this module block if desired */
 .st-key-danger_zone_box span {
     font-size: 20px !important;
     font-weight: 500 !important;
     line-height: 1.5 !important;
 }
-/* =========================================================================
-   ===== 100VH CLEAN BENTO GRID & NO-SCROLL VIEWPORT LOCK =====
-   ========================================================================= */
-
-/* 1. Lock desktop viewport height so the outer page never scrolls */
 @media (min-width: 1024px) {
   html, body, .stApp, section.main, [data-testid="stAppViewContainer"] {
     height: 100vh !important;
     max-height: 100vh !important;
     overflow: hidden !important;
   }
-
-  /* Remove Streamlit's default 10rem bottom padding and top toolbar */
   [data-testid="stHeader"] {
     display: none !important;
   }
@@ -216,8 +199,6 @@ h2{margin-top:.4rem}
     max-width: 1500px !important;
   }
 }
-
-/* 2. Compact orange header bar (keeps Admin | Cashier | Inventory Manager on 1 row) */
 .st-key-site_header {
   padding: 7px 14px 6px !important;
   margin: 0 0 8px 0 !important;
@@ -234,13 +215,10 @@ h2{margin-top:.4rem}
   min-height: 30px !important;
   font-size: 0.78rem !important;
 }
-
-/* 3. Tighten vertical spacing between stacked rows */
 [data-testid="stVerticalBlock"] {
   gap: 0.42rem !important;
 }
 
-/* 4. Slim down & equalize the 5 KPI metric cards */
 [data-testid="stMetric"] {
   min-height: 88px !important;
   height: 88px !important;
@@ -261,8 +239,6 @@ h2{margin-top:.4rem}
 [data-testid="stMetricDelta"] {
   font-size: 0.75rem !important;
 }
-
-/* 5. Style ALL Bento cards (with missing comma fixed!) */
 .st-key-bento_chart_card,
 .st-key-bento_recent_card,
 .st-key-bento_stock_card,
@@ -286,7 +262,6 @@ div[class*="bento_queue_list"] {
   box-shadow: 0 5px 15px rgba(75, 17, 23, 0.06) !important;
 }
 
-/* Cap ONLY the 3 bottom Admin Dashboard cards so they NEVER stretch past 100vh */
 .st-key-bento_chart_card,
 .st-key-bento_recent_card,
 .st-key-bento_stock_card {
@@ -296,13 +271,11 @@ div[class*="bento_queue_list"] {
   overflow: hidden !important;
 }
 
-/* Keep 410px height on the tall 2-column Queue & Form cards */
 .st-key-bento_queue_next,
 .st-key-bento_queue_list {
   min-height: 410px !important;
 }
 
-/* 6. Compact pill tabs for Stock Watch (Low Stock / High Stock) */
 .st-key-bento_stock_card [data-testid="stTabs"] [data-baseweb="tab-list"] {
   gap: 4px !important;
   margin-bottom: 6px !important;
@@ -316,11 +289,6 @@ div[class*="bento_queue_list"] {
   
 }
 
-/* =========================================================
-   EQUAL-HEIGHT TOOLBAR CARDS & CIRCULAR DOWNLOAD BUTTON
-   ========================================================= */
-
-/* Lock Date Card and Period Revenue Card to the exact same height */
 .st-key-bento_sales_dates,
 .st-key-bento_sales_kpi {
   background: var(--paper) !important;
@@ -336,8 +304,6 @@ div[class*="bento_queue_list"] {
   justify-content: center !important;
   box-shadow: 0 5px 15px rgba(75, 17, 23, 0.06) !important;
 }
-
-/* Strip duplicate inner border from st.metric inside bento_sales_kpi */
 .st-key-bento_sales_kpi [data-testid="stMetric"] {
   background: transparent !important;
   border: none !important;
@@ -346,7 +312,6 @@ div[class*="bento_queue_list"] {
   min-height: auto !important;
 }
 
-/* Circular Burgundy Download Icon Button */
 .st-key-bento_sales_dl {
   display: flex !important;
   align-items: center !important;
@@ -369,11 +334,6 @@ div[class*="bento_queue_list"] {
   transform: translateY(-1px);
   filter: brightness(1.1);
 }
-
-/* =========================================================
-   INVENTORY MANAGER BENTO CARDS & ACTION PILLS
-   ========================================================= */
-
 .st-key-bento_inv_table,
 .st-key-bento_inv_adjust,
 div[class*="bento_inv_table"],
@@ -420,10 +380,6 @@ div[class*="bento_stock_history_card"] {
   padding: 12px 14px !important;
   box-shadow: 0 5px 15px rgba(75, 17, 23, 0.06) !important;
 }
-/* =========================================================
-   CASHIER NEW SALE 2-COLUMN BENTO WORKSPACE
-   ========================================================= */
-
 .st-key-bento_pos_menu,
 .st-key-bento_pos_cart,
 div[class*="bento_pos_menu"],
