@@ -2,6 +2,15 @@
 
 **Live Web Application:** https://gulpsandgrubsatgarage.streamlit.app/
 
+## ⚠️ Disclaimer & Limitations
+
+Please read the following important notes before using this application:
+
+* **Demonstration Purposes Only:** This application is built strictly as a prototype/demonstration. It is not intended for production use.
+* **No Secure Authentication:** The authentication system in this app is simplified for demo purposes and is **not secure**. Please **do not** use real passwords, sensitive personal details, or confidential information.
+* **Temporary Data Storage (Ephemeral State):** Due to deployment restrictions on **Streamlit Community Cloud**, this application runs in an ephemeral environment. Whenever the app goes to sleep, reboots, or resets due to inactivity or updates, **all entered data and user sessions will be permanently wiped**. Do not rely on this app for long-term data storage.
+
+
 **Gulps & Grubs POS** is a lightweight, browser-based Point of Sale, Order Priority Queue, and Inventory Management system built with **Python**, **Streamlit**, and **SQLite**. It streamlines counter checkouts, custom drink modifications, kitchen/pickup order prioritization, and real-time stock tracking using classic data structures.
 
 ---
