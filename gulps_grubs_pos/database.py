@@ -97,8 +97,7 @@ def init_db(db_path=DB_PATH):
           completed_at TEXT
         );
         ''')
-        
-        # --- Migration: Safely inject high_stock_threshold into existing database ---
+    
         product_columns = {r['name'] for r in c.execute('PRAGMA table_info(products)').fetchall()}
         if 'high_stock_threshold' not in product_columns:
             c.execute("ALTER TABLE products ADD COLUMN high_stock_threshold INTEGER NOT NULL DEFAULT 50 CHECK(high_stock_threshold >= 0)")
@@ -198,23 +197,18 @@ def add_product(code, name, category, price_cents, stock, threshold, db_path=DB_
     now = datetime.now().isoformat()
     
     with connection(db_path) as c:
-        # Loop to ensure we find an absolutely unique code if a number is already taken
-               # Loop to ensure we find an absolutely unique code if a number is already taken
         while True:
             collision_check = c.execute('SELECT 1 FROM products WHERE UPPER(code) = ?', (code,)).fetchone()
             if not collision_check:
                 break
             try:
                 parts = code.split("-")
-                # 🟢 EXACT FIX: Explicitly include array bracket indicators [0] and [1]
                 prefix = parts[0]
                 num_part = int(parts[1])
                 code = f"{prefix}-{num_part + 1}"
             except (ValueError, IndexError):
                 code = f"{code}_1"
                 break
-                
-        # 1. Insert the main product safely into catalog
         try:
             res = c.execute('''
                 INSERT INTO products (code, name, category, price_cents, stock, low_stock_threshold, active, created_at, updated_at)
@@ -224,7 +218,6 @@ def add_product(code, name, category, price_cents, stock, threshold, db_path=DB_
         except sqlite3.IntegrityError:
             raise ValueError(f"The product code '{code}' is already taken.")
             
-        # 2. Prevent composite primary key data collisions for multiple custom sizes
         if size_prices and product_id:
             db_size_idx = 99
             for size_oz, pr_cents in size_prices.items():
@@ -236,7 +229,6 @@ def add_product(code, name, category, price_cents, stock, threshold, db_path=DB_
                         VALUES (?, ?, ?)
                     ''', (product_id, current_size_value, pr_cents))
                 except sqlite3.IntegrityError:
-                    # If db_size_idx collides due to an un-cleared table remnant, step it forward
                     while True:
                         db_size_idx += 1
                         try:
@@ -276,7 +268,6 @@ def get_product_sizes(product_id, db_path=DB_PATH):
         return {int(r['size_oz']): int(r['price_cents']) for r in rows}
 
 def set_product_sizes(product_id, sizes_dict, db_path=DB_PATH):
-    # 🟢 ALLOW ANY POSITIVE INTEGER SIZE ID VALUE FOR MULTIPLE CONFIGURATIONS
     if not sizes_dict:
         raise ValueError("Set valid prices for the available drink sizes.")
 
@@ -334,13 +325,11 @@ def checkout(items, cashier_label='Cashier', db_path=DB_PATH):
     
     with connection(db_path) as c:
         total_cents = sum(item['subtotal_cents'] for item in items)
-        
-        # ✨ FIXED: Save the execution statement result into a cursor variable
         cursor = c.execute(
             'INSERT INTO transactions (total_cents, created_at, cashier_label) VALUES (?, ?, ?)',
             (total_cents, current_time, cashier_label.strip() or 'Cashier')
         )
-        transaction_id = cursor.lastrowid # ✨ FIXED: Read from cursor instead of c
+        transaction_id = cursor.lastrowid
         
         for item in items:
             p_id = item.get('id') if item.get('id') is not None else item.get('product_id')
@@ -414,8 +403,6 @@ def add_order(customer_name, details, priority, order_type='Drink', db_path=DB_P
     with connection(db_path) as c:
         max_seq_row = c.execute('SELECT MAX(sequence_no) as max_seq FROM pending_orders').fetchone()
         next_sequence_no = (max_seq_row['max_seq'] + 1) if (max_seq_row and max_seq_row['max_seq'] is not None) else 1
-        
-        # ✨ FIXED: Save the execution statement result into a cursor variable
         cursor = c.execute('''
             INSERT INTO pending_orders (
                 customer_name, details, order_type, priority, sequence_no, status, created_at
@@ -471,7 +458,6 @@ def update_product_stock_direct(product_id, new_stock, actor="Inventory Manager"
     """Overwrites a product's stock count directly and logs the change."""
     now = datetime.now().isoformat()
     with connection(db_path) as c:
-        # Get original stock for logging details
         orig = c.execute("SELECT name, stock FROM products WHERE id = ?", (product_id,)).fetchone()
         if not orig:
             raise ValueError("Product not found.")
